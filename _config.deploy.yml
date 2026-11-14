@@ -1,0 +1,4 @@
+# Zusätzliche Config für den Build auf dem eigenen Webspace (Strato, SFTP).
+# Wird nur vom Deploy-Workflow geladen: jekyll build --config _config.yml,_config.deploy.yml
+url: https://schreiner-apps.de
+baseurl: /rankr-legal

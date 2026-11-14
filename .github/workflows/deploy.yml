@@ -1,0 +1,53 @@
+name: Deploy to webspace
+
+# Baut die Jekyll-Seite und lädt sie per SFTP auf den Strato-Webspace
+# (https://schreiner-apps.de/rankr-legal/). Ersetzt GitHub Pages.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: "3.3"
+          bundler-cache: true
+
+      - name: Build
+        env:
+          JEKYLL_ENV: production
+          # Das Theme liest site.github.* (Repo-Metadaten) aus der GitHub-API.
+          PAGES_REPO_NWO: ${{ github.repository }}
+          JEKYLL_GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: bundle exec jekyll build --config _config.yml,_config.deploy.yml
+
+      - name: Install lftp
+        run: sudo apt-get update && sudo apt-get install -y lftp
+
+      - name: Upload via SFTP
+        env:
+          SFTP_HOST: ${{ secrets.SFTP_HOST }}
+          SFTP_USER: ${{ secrets.SFTP_USER }}
+          SFTP_PASSWORD: ${{ secrets.SFTP_PASSWORD }}
+          SFTP_REMOTE_DIR: ${{ secrets.SFTP_REMOTE_DIR }}
+        run: |
+          set -euo pipefail
+          mkdir -p ~/.ssh
+          ssh-keyscan -t ed25519,rsa "$SFTP_HOST" >> ~/.ssh/known_hosts
+          # mirror -R spiegelt _site/ nach SFTP_REMOTE_DIR; --delete entfernt dort
+          # nur, was im Repo nicht mehr existiert (ausschließlich in diesem Ordner).
+          lftp -u "$SFTP_USER","$SFTP_PASSWORD" "sftp://$SFTP_HOST" <<LFTP
+          set sftp:auto-confirm no
+          set net:max-retries 3
+          mirror -R --delete --verbose _site "$SFTP_REMOTE_DIR"
+          bye
+          LFTP

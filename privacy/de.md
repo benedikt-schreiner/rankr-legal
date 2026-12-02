@@ -40,6 +40,7 @@ Anzeigename, Handle und Avatarfarbe sind für andere angemeldete Nutzer sichtbar
 Folgende Inhalte speichern wir zu deinem Konto:
 
 - Bewertungen (Punkte 1–10), Duell-Entscheidungen, Merkliste und übersprungene Vorschläge
+- Geschmacks-Streak: Anzahl deiner Entscheidungen (Swipes, Duelle, Bewertungen) pro Kalendertag, der Status des Tages, aktueller Streak und Rekord, Streak-Schutz und Reparaturen, deine Streak- und Erinnerungs-Einstellungen sowie die Zeitzone deines Geräts. Damit nichts doppelt zählt, speichern wir zusätzlich, welche Einträge bzw. Duelle an einem Tag gezählt wurden; diese Angaben werden gelöscht, wenn sie älter als drei Tage sind und du eine weitere Entscheidung triffst. Gezählt wird nur, solange der Streak eingeschaltet ist. Schaltest du ihn aus, bleiben dein Verlauf und dein Rekord bis zur Löschung deines Kontos gespeichert; die Zeitzone und die Angaben zu gezählten Einträgen werden gelöscht. Andere Nutzer sehen deinen Streak nicht.
 - Selbst angelegte Kategorien und Einträge (Titel, Beschreibung, Tags, optional ein Bild)
 - Gruppen, die du erstellst oder denen du angehörst, Gruppenrunden, in Gruppen vorgeschlagene oder hinzugefügte Einträge und Sets
 - Käufe und Abonnements: gekauftes Produkt, Kauf-/Transaktionskennung des Stores, Status (aktiv, abgelaufen, erstattet), Ablaufdatum, Umgebung (Test oder Produktiv) und die Zuordnung zu deinem Konto; keine Zahlungsdaten
@@ -75,6 +76,8 @@ Wenn du Mitteilungen in der App aktivierst und das Betriebssystem die Berechtigu
 
 Zugestellt werden Push-Nachrichten über Firebase Cloud Messaging (Google) und – auf iOS – den Apple Push Notification Service. Dabei werden das Push-Token und der Nachrichteninhalt übermittelt. Du kannst Benachrichtigungen jederzeit in der App (Benachrichtigungs-Einstellungen) oder in den Systemeinstellungen deaktivieren. Das Push-Token wird dann nicht mehr verwendet; beim Löschen deines Kontos wird es entfernt.
 
+Streak-Erinnerungen sind lokale Mitteilungen: Die App plant sie direkt auf deinem Gerät, Firebase und der Apple Push Notification Service sind daran nicht beteiligt. Du kannst sie unter „Streak & Erinnerungen“ oder in den Systemeinstellungen abschalten.
+
 Wir nutzen Firebase ausschließlich für den Push-Versand. Firebase Analytics, Crashlytics oder Werbefunktionen sind nicht eingebunden.
 
 ## 8. Zugriff auf Fotos
@@ -83,7 +86,7 @@ Wenn du einem Eintrag ein Bild hinzufügst, öffnet die App die Fotoauswahl dein
 
 ## 9. Lokal gespeicherte Daten
 
-Auf deinem Gerät speichert die App das Sitzungs-Token sowie Einstellungen wie Darstellung (hell/dunkel), Sprache und den zuletzt gewählten Entdecken-Filter. Das Sitzungs-Token wird beim Abmelden entfernt, alle übrigen Daten beim Deinstallieren der App.
+Auf deinem Gerät speichert die App das Sitzungs-Token sowie Einstellungen wie Darstellung (hell/dunkel), Sprache, den zuletzt gewählten Entdecken-Filter, Ranking-Filter und den Kinomodus. Für die Streak-Erinnerungen merkt sie sich außerdem die Uhrzeit der ersten App-Nutzung an den letzten 14 Nutzungstagen und den Zeitpunkt der letzten Nutzung; diese Angaben verlassen dein Gerät nicht. Entscheidungen, die ohne Internetverbindung nicht gezählt werden konnten, werden zwischengespeichert und später übertragen. Das Sitzungs-Token wird beim Abmelden entfernt, alle übrigen Daten beim Deinstallieren der App.
 
 ## 10. Externe Dienste und Empfänger
 
@@ -100,13 +103,16 @@ Nur wenn du dich über Apple oder Google anmeldest, siehe Abschnitt 3.
 Bei Käufen und Abonnements wickeln Apple bzw. Google die Zahlung, die Verlängerung, die Kündigung und Erstattungen nach ihren eigenen Datenschutzrichtlinien ab. RankR erhält keine Zahlungsdaten, sondern nur die Bestätigung, welches Produkt für dein Konto freigeschaltet ist, und speichert dies mit deinem Konto. Beim Kauf gibt die App deine pseudonyme Konto-Kennung (eine zufällige ID, keine E-Mail-Adresse) an den Store, damit der Kauf deinem Konto zugeordnet werden kann. Zur Prüfung deines Kaufs sendet unser Server die Transaktionskennung bzw. das Kauf-Token an Apple (App Store Server API) bzw. Google (Google Play Developer API). Außerdem informieren uns Apple und Google serverseitig über Verlängerungen, Kündigungen und Erstattungen (diese Benachrichtigungen enthalten Kaufkennungen, keine Zahlungsdaten).
 
 **TMDB, TheMealDB, Open Library, Wikimedia (Bilder und Inhalte)**
-Poster von Filmen und Serien lädt die App direkt von den Servern von TMDB (image.tmdb.org), Rezeptbilder von TheMealDB (themealdb.com), Buchcover von Open Library bzw. dem Internet Archive (covers.openlibrary.org) und Bilder zu Reisezielen und Restaurant-Stilen von Wikimedia Commons (upload.wikimedia.org; Wikimedia Foundation, USA). Dabei werden deine IP-Adresse und übliche technische Angaben (z. B. Gerätetyp) an diese Anbieter übermittelt. Weitere personenbezogene Daten werden nicht übertragen. Einen Teil der Bilder spiegeln wir in unserem eigenen Speicher; dann wird nur Supabase kontaktiert.
+Poster von Filmen und Serien sowie Logos von Streaminganbietern lädt die App direkt von den Servern von TMDB (image.tmdb.org), Rezeptbilder von TheMealDB (themealdb.com), Buchcover von Open Library bzw. dem Internet Archive (covers.openlibrary.org) und Bilder zu Reisezielen und Restaurant-Stilen von Wikimedia Commons (upload.wikimedia.org; Wikimedia Foundation, USA). Dabei werden deine IP-Adresse und übliche technische Angaben (z. B. Gerätetyp) an diese Anbieter übermittelt. Weitere personenbezogene Daten werden nicht übertragen. Einen Teil der Bilder spiegeln wir in unserem eigenen Speicher; dann wird nur Supabase kontaktiert.
 
 **Detailinformationen (TMDB, TheMealDB, Open Library)**
 Wenn du die Details eines Eintrags öffnest (z. B. Besetzung, Zutaten, Inhaltsangabe), ruft unser Server diese Informationen bei den genannten Anbietern ab und speichert sie zwischen. Dabei wird ausschließlich die Kennung des Eintrags übertragen – keine personenbezogenen Daten von dir.
 
+**Streaming-Verfügbarkeit („Verfügbar bei“: TMDB/JustWatch, Wikidata)**
+Wenn du die Details eines Films oder einer Serie öffnest, übermittelt die App die Kennung des Eintrags und die Region aus deinen Geräteeinstellungen (z. B. „DE“) an unseren Server. Dieser ruft die Verfügbarkeit bei TMDB (Daten: JustWatch) und ggf. Titel-Kennungen bei Wikidata ab und speichert das Ergebnis je Eintrag und Region zwischen, ohne Bezug zu deinem Konto. An TMDB und Wikidata wird nur die Kennung des Titels übertragen – keine personenbezogenen Daten von dir. Tippst du auf einen Anbieter, öffnet sich dessen App oder Website bzw. eine Seite mit weiteren Informationen im Browser; ab dann gelten die Datenschutzbestimmungen des jeweiligen Anbieters.
+
 **YouTube (Trailer)**
-In der Detailansicht von Filmen und Serien können Trailer und Clips über den eingebetteten YouTube-Player (Google) abgespielt werden. Dabei werden deine IP-Adresse und technische Angaben an YouTube/Google übermittelt; YouTube kann Cookies bzw. ähnliche Technologien einsetzen. Es gelten die Datenschutzbestimmungen von Google ([policies.google.com/privacy](https://policies.google.com/privacy)).
+In der Detailansicht von Filmen und Serien können Trailer und Clips über den eingebetteten YouTube-Player (Google) abgespielt werden. Ist in der Swipe-Ansicht der Kinomodus eingeschaltet, werden Trailer dort zusätzlich automatisch über diesen Player geladen und abgespielt. Dabei werden deine IP-Adresse und technische Angaben an YouTube/Google übermittelt; YouTube kann Cookies bzw. ähnliche Technologien einsetzen. Es gelten die Datenschutzbestimmungen von Google ([policies.google.com/privacy](https://policies.google.com/privacy)).
 
 Zu den Quellen unserer Inhalte und den jeweiligen Lizenzen siehe die Seite [Quellen & Lizenzen](../credits/de.html).
 
@@ -127,8 +133,8 @@ Unsere Daten liegen bei Supabase auf Servern im Vereinigten Königreich (London)
 
 Wir speichern deine Daten, solange dein Konto besteht. In der App kannst du unter Einstellungen → Mehr jederzeit selbst löschen:
 
-- „Alle Bewertungen löschen“: entfernt deine Bewertungen und Duelle.
-- „Account löschen“: löscht dein Konto unwiderruflich, einschließlich Profil, Bewertungen, Duellen, Merkliste, Gruppenmitgliedschaften, Push-Tokens, eigenen Kategorien und von dir erstellten Gruppen.
+- „Alle Bewertungen löschen“: entfernt deine Bewertungen und Duelle. Dein Streak-Verlauf bleibt erhalten.
+- „Account löschen“: löscht dein Konto unwiderruflich, einschließlich Profil, Bewertungen, Duellen, Merkliste, Streak-Daten, Gruppenmitgliedschaften, Push-Tokens, eigenen Kategorien und von dir erstellten Gruppen.
 
 Von dir angelegte Einträge bleiben nach der Kontolöschung ohne Verbindung zu deiner Person bestehen; öffentliche Einträge bleiben dabei für andere sichtbar. Möchtest du, dass auch diese Einträge oder hochgeladene Bilder entfernt werden, schreib uns an support@schreiner-apps.de.
 
@@ -162,4 +168,4 @@ Wir passen diese Datenschutzerklärung an, wenn sich die App oder die rechtliche
 
 ---
 
-Stand: Oktober 2026
+Stand: Dezember 2026

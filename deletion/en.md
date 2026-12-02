@@ -14,14 +14,14 @@ This page explains how you can request the deletion of data associated with the 
 
 In the app open **Settings → More** and choose:
 
-- **“Delete all ratings”**: removes your ratings and duels; your account remains.
-- **“Delete account”**: deletes your account immediately and irreversibly. This deletes your profile, ratings, duels, watchlist, skipped suggestions, group memberships, push tokens and settings, your own categories and the groups you created.
+- **“Delete all ratings”**: removes your ratings and duels; your account and your streak history remain.
+- **“Delete account”**: deletes your account immediately and irreversibly. This deletes your profile, ratings, duels, watchlist, skipped suggestions, streak data, group memberships, push tokens and settings, your own categories and the groups you created.
 
 Important:
 
 - **Entries you created** remain after account deletion without any link to you; public entries stay visible to others. If you want these entries or uploaded images removed as well, write to us (see Section 3).
 - **Subscriptions** are not ended by deleting the account. Please cancel an existing Premium subscription beforehand in the subscription settings of your Apple or Google account.
-- **Local data** (session, settings) is removed by uninstalling the app.
+- **Local data** (session, settings, usage times for streak reminders) is removed by uninstalling the app.
 
 ## 2. Data as a guest (group link on the web)
 
@@ -48,4 +48,4 @@ More details can be found in our [Privacy Policy](../privacy/en.html).
 
 ---
 
-Last updated: October 2026
+Last updated: December 2026

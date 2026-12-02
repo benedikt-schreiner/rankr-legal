@@ -18,6 +18,10 @@ Movie and TV information (titles, descriptions, cast, genres, trailer references
 
 Use is subject to the [TMDB API Terms of Use](https://www.themoviedb.org/api-terms-of-use). Posters are loaded directly from TMDB.
 
+## Streaming availability — JustWatch, TMDB, Wikidata
+
+The information under “Where to watch” comes from [JustWatch](https://www.justwatch.com) and is obtained via the TMDB API. Identifiers for direct links to individual providers come from [Wikidata](https://www.wikidata.org) ([CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/)). Provider logos belong to their respective owners and are loaded from TMDB. All information is provided without guarantee.
+
 ## Recipes — TheMealDB
 
 Recipes, ingredients and recipe images are provided by [TheMealDB](https://www.themealdb.com). The recipe content is the property of the respective authors and is provided via TheMealDB’s API.
@@ -55,4 +59,4 @@ RankR is built on Flutter and other open-source libraries (including Forui, Rive
 
 ---
 
-Last updated: October 2026
+Last updated: December 2026

@@ -18,6 +18,10 @@ Film- und Serieninformationen (Titel, Beschreibungen, Besetzung, Genres, Trailer
 
 Die Nutzung erfolgt im Rahmen der [TMDB-API-Nutzungsbedingungen](https://www.themoviedb.org/api-terms-of-use). Die Poster werden direkt von TMDB geladen.
 
+## Streaming-Verfügbarkeit — JustWatch, TMDB, Wikidata
+
+Die Angaben unter „Verfügbar bei“ stammen von [JustWatch](https://www.justwatch.com) und werden über die TMDB-API bezogen. Kennungen für direkte Links zu einzelnen Anbietern stammen von [Wikidata](https://www.wikidata.org) ([CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/)). Die Logos der Anbieter gehören ihren jeweiligen Inhabern und werden von TMDB geladen. Alle Angaben ohne Gewähr.
+
 ## Rezepte — TheMealDB
 
 Rezepte, Zutaten und Rezeptbilder stammen von [TheMealDB](https://www.themealdb.com). Die Rezeptinhalte sind Eigentum der jeweiligen Urheber und werden über die API von TheMealDB bereitgestellt.
@@ -55,4 +59,4 @@ RankR basiert auf Flutter und weiteren Open-Source-Bibliotheken (u. a. Forui, Ri
 
 ---
 
-Stand: Oktober 2026
+Stand: Dezember 2026

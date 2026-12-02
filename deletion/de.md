@@ -14,14 +14,14 @@ Diese Seite erklärt, wie du die Löschung von Daten beantragen kannst, die im Z
 
 Öffne in der App **Einstellungen → Mehr** und wähle:
 
-- **„Alle Bewertungen löschen“**: entfernt deine Bewertungen und Duelle, dein Konto bleibt bestehen.
-- **„Account löschen“**: löscht dein Konto sofort und unwiderruflich. Dabei werden dein Profil, deine Bewertungen, Duelle, Merkliste, übersprungene Vorschläge, Gruppenmitgliedschaften, Push-Tokens und Einstellungen, deine eigenen Kategorien sowie die von dir erstellten Gruppen gelöscht.
+- **„Alle Bewertungen löschen“**: entfernt deine Bewertungen und Duelle, dein Konto und dein Streak-Verlauf bleiben bestehen.
+- **„Account löschen“**: löscht dein Konto sofort und unwiderruflich. Dabei werden dein Profil, deine Bewertungen, Duelle, Merkliste, übersprungene Vorschläge, Streak-Daten, Gruppenmitgliedschaften, Push-Tokens und Einstellungen, deine eigenen Kategorien sowie die von dir erstellten Gruppen gelöscht.
 
 Wichtig:
 
 - **Von dir angelegte Einträge** bleiben nach der Kontolöschung ohne Verbindung zu deiner Person bestehen; öffentliche Einträge bleiben für andere sichtbar. Möchtest du, dass auch diese Einträge oder hochgeladene Bilder entfernt werden, schreib uns (siehe Abschnitt 3).
 - **Abonnements** werden durch das Löschen des Kontos nicht beendet. Bitte kündige ein bestehendes Premium-Abonnement vorher in den Abonnement-Einstellungen deines Apple- oder Google-Kontos.
-- **Lokale Daten** (Sitzung, Einstellungen) entfernst du durch Deinstallieren der App.
+- **Lokale Daten** (Sitzung, Einstellungen, Nutzungszeiten für Streak-Erinnerungen) entfernst du durch Deinstallieren der App.
 
 ## 2. Daten als Gast (Gruppen-Link im Web)
 
@@ -48,4 +48,4 @@ Weitere Details findest du in unserer [Datenschutzerklärung](../privacy/de.html
 
 ---
 
-Stand: Oktober 2026
+Stand: Dezember 2026

@@ -40,6 +40,7 @@ Display name, handle and avatar colour are visible to other signed-in users and 
 We store the following content with your account:
 
 - Ratings (scores 1–10), duel decisions, your watchlist and skipped suggestions
+- Taste streak: the number of your decisions (swipes, duels, ratings) per calendar day, the status of each day, your current and best streak, streak freezes and repairs, your streak and reminder settings, and your device’s time zone. To avoid counting anything twice, we also store which entries or duels were counted on a given day; this information is deleted once it is more than three days old and you make another decision. Decisions are only counted while the streak is switched on. If you switch it off, your history and best streak are kept until you delete your account; the time zone and the information about counted entries are deleted. Other users cannot see your streak.
 - Categories and entries you create (title, description, tags, optionally an image)
 - Groups you create or belong to, group rounds, and entries or sets suggested or added in groups
 - Purchases and subscriptions: purchased product, the store's purchase/transaction identifier, status (active, expired, refunded), expiry date, environment (test or production) and the link to your account; no payment data
@@ -75,6 +76,8 @@ If you enable notifications in the app and the operating system grants permissio
 
 Push messages are delivered via Firebase Cloud Messaging (Google) and – on iOS – the Apple Push Notification Service. The push token and the message content are transmitted in the process. You can disable notifications at any time in the app (notification settings) or in your system settings. The push token is then no longer used; it is removed when you delete your account.
 
+Streak reminders are local notifications: the app schedules them directly on your device; Firebase and the Apple Push Notification Service are not involved. You can turn them off under “Streak & reminders” or in your system settings.
+
 We use Firebase solely for push delivery. Firebase Analytics, Crashlytics or advertising features are not integrated.
 
 ## 8. Access to Photos
@@ -83,7 +86,7 @@ When you add an image to an entry, the app opens your device’s photo picker. O
 
 ## 9. Locally Stored Data
 
-On your device, the app stores the session token and settings such as appearance (light/dark), language and the most recently chosen Discover filter. The session token is removed when you sign out; everything else is removed when you uninstall the app.
+On your device, the app stores the session token and settings such as appearance (light/dark), language, the most recently chosen Discover filter, ranking filters and cinema mode. For streak reminders it also remembers the time of your first app use on the last 14 days of use and the time of your last use; this information does not leave your device. Decisions that could not be counted without an internet connection are stored temporarily and transmitted later. The session token is removed when you sign out; everything else is removed when you uninstall the app.
 
 ## 10. External Services and Recipients
 
@@ -100,13 +103,16 @@ Only if you sign in via Apple or Google, see Section 3.
 For purchases and subscriptions, Apple or Google handle payment, renewal, cancellation and refunds under their own privacy policies. RankR receives no payment data, only the confirmation of which product is unlocked for your account, and stores this with your account. When you buy, the app passes your pseudonymous account identifier (a random ID, not an email address) to the store so that the purchase can be assigned to your account. To verify your purchase, our server sends the transaction identifier or purchase token to Apple (App Store Server API) or Google (Google Play Developer API). Apple and Google also notify us server-side about renewals, cancellations and refunds (these notifications contain purchase identifiers, not payment data).
 
 **TMDB, TheMealDB, Open Library, Wikimedia (images and content)**
-The app loads movie and series posters directly from TMDB’s servers (image.tmdb.org), recipe images from TheMealDB (themealdb.com), book covers from Open Library / the Internet Archive (covers.openlibrary.org) and images of destinations and restaurant styles from Wikimedia Commons (upload.wikimedia.org; Wikimedia Foundation, USA). Your IP address and standard technical information (e.g. device type) are transmitted to these providers. No other personal data is transferred. We mirror some of the images to our own storage; in that case only Supabase is contacted.
+The app loads movie and series posters as well as streaming provider logos directly from TMDB’s servers (image.tmdb.org), recipe images from TheMealDB (themealdb.com), book covers from Open Library / the Internet Archive (covers.openlibrary.org) and images of destinations and restaurant styles from Wikimedia Commons (upload.wikimedia.org; Wikimedia Foundation, USA). Your IP address and standard technical information (e.g. device type) are transmitted to these providers. No other personal data is transferred. We mirror some of the images to our own storage; in that case only Supabase is contacted.
 
 **Detail information (TMDB, TheMealDB, Open Library)**
 When you open the details of an entry (e.g. cast, ingredients, synopsis), our server retrieves this information from the providers named above and caches it. Only the identifier of the entry is transmitted – no personal data about you.
 
+**Streaming availability (“Where to watch”: TMDB/JustWatch, Wikidata)**
+When you open the details of a movie or series, the app sends the identifier of the entry and the region from your device settings (e.g. “DE”) to our server. The server retrieves availability from TMDB (data: JustWatch) and, where needed, title identifiers from Wikidata, and caches the result per entry and region without any link to your account. Only the identifier of the title is transmitted to TMDB and Wikidata – no personal data about you. If you tap a provider, its app or website, or a page with further information, opens; from then on the privacy policy of the respective provider applies.
+
 **YouTube (trailers)**
-In the detail view of movies and series, trailers and clips can be played via the embedded YouTube player (Google). Your IP address and technical information are transmitted to YouTube/Google in the process; YouTube may use cookies or similar technologies. Google’s privacy policy applies ([policies.google.com/privacy](https://policies.google.com/privacy)).
+In the detail view of movies and series, trailers and clips can be played via the embedded YouTube player (Google). If cinema mode is switched on in the swipe view, trailers are also loaded and played there automatically via this player. Your IP address and technical information are transmitted to YouTube/Google in the process; YouTube may use cookies or similar technologies. Google’s privacy policy applies ([policies.google.com/privacy](https://policies.google.com/privacy)).
 
 For the sources of our content and the respective licences see the page [Data Sources & Credits](../credits/en.html).
 
@@ -127,8 +133,8 @@ Our data is stored at Supabase on servers in the United Kingdom (London). The EU
 
 We store your data for as long as your account exists. In the app, under Settings → More, you can delete at any time:
 
-- “Delete all ratings”: removes your ratings and duels.
-- “Delete account”: permanently deletes your account, including profile, ratings, duels, watchlist, group memberships, push tokens, your own categories and the groups you created.
+- “Delete all ratings”: removes your ratings and duels. Your streak history is kept.
+- “Delete account”: permanently deletes your account, including profile, ratings, duels, watchlist, streak data, group memberships, push tokens, your own categories and the groups you created.
 
 Entries you created remain after account deletion without any link to you; public entries stay visible to others. If you want these entries or uploaded images removed as well, contact us at support@schreiner-apps.de.
 
@@ -162,4 +168,4 @@ We update this privacy policy when the app or legal requirements change. The cur
 
 ---
 
-Last updated: October 2026
+Last updated: December 2026
